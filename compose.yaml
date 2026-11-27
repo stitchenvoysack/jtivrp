@@ -1,0 +1,11 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+services:
+  radar:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      DATABASE_URL: sqlite:////app/data/insider_radar_v2.sqlite3
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
